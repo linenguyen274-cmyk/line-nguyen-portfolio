@@ -5,7 +5,6 @@ import { Menu, X, Sparkles } from 'lucide-react';
 const NAV_ITEMS = [
   { to: '/', label: 'Accueil' },
   { to: '/projets', label: 'Mes travaux' },
-  { to: '/a-propos', label: 'À propos' },
   { to: '/cv', label: 'Mon CV' },
   { to: '/recommandations', label: 'Avis' },
   { to: '/contact', label: 'Contact' },
