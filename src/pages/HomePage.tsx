@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,12 +12,15 @@ import {
   Palette,
   Share2,
   Layers,
+  Disc3,
 } from 'lucide-react';
 import type { ProjectItem, SiteConfigData } from '../data/seedData';
 import {
   FloatingSticker,
   RevealBlock,
   ScrollMarquee,
+  SpinningBadge,
+  TiltedCard,
 } from '../components/motion/AtelierMotion';
 import { usePageSeo } from '../lib/seo';
 
@@ -30,10 +33,18 @@ export function HomePage({
 }) {
   usePageSeo(config.seoTitle, config.seoDescription);
 
+  const [spotlightOpen, setSpotlightOpen] = useState(false);
+  const showcaseRef = useRef<HTMLElement>(null);
+
   const featuredProjects = projects
     .filter((p) => p.visible && p.featured)
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .slice(0, 4);
+
+  const handleDiscoverClick = () => {
+    setSpotlightOpen(true);
+    showcaseRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <main>
@@ -60,19 +71,20 @@ export function HomePage({
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={handleDiscoverClick}
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-[#111111] px-6 py-3.5 text-sm font-bold text-[#FCFBF7] shadow-pop transition-transform hover:-translate-y-0.5 hover:bg-[#FF2E3B] active:translate-y-0"
+                >
+                  <span>Découvrir</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
                 <Link
                   to="/projets"
-                  className="inline-flex items-center gap-2 rounded-2xl border-2 border-[#111111] bg-[#FF2E3B] px-6 py-3.5 text-sm font-bold text-white shadow-pop transition-transform hover:-translate-y-0.5 active:translate-y-0"
-                >
-                  Explorer mes projets
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  to="/cv"
                   className="inline-flex items-center gap-2 rounded-2xl border-2 border-[#111111] bg-white px-5 py-3.5 text-sm font-bold text-[#111111] shadow-pop-sm transition-transform hover:-translate-y-0.5"
                 >
                   <FileText className="h-4 w-4 text-[#1D4ED8]" />
-                  Consulter mon CV
+                  Tous les projets
                 </Link>
                 <Link
                   to="/contact"
@@ -84,7 +96,19 @@ export function HomePage({
               </div>
             </motion.div>
 
-            <div className="lg:col-span-4">
+            <div className="relative lg:col-span-4">
+              <SpinningBadge
+                duration={16}
+                className="pointer-events-none absolute -right-3 -top-4 z-10 flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#111111] bg-[#FF2E3B] text-white shadow-pop-sm"
+              >
+                <div className="flex flex-col items-center justify-center text-center leading-none">
+                  <Disc3 className="h-5 w-5" />
+                  <span className="mt-0.5 font-mono-tag text-[8px] font-bold uppercase">
+                    360° LIVE
+                  </span>
+                </div>
+              </SpinningBadge>
+
               <FloatingSticker amplitude={6} duration={5}>
                 <div className="rounded-3xl border-2 border-[#111111] bg-white p-6 shadow-pop">
                   <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
@@ -104,19 +128,19 @@ export function HomePage({
                   </p>
 
                   <ul className="mt-5 space-y-2.5 text-sm">
-                    <li className="flex items-center gap-2.5 rounded-xl bg-[#FCFBF7] p-2.5 border border-neutral-200">
+                    <li className="flex items-center gap-2.5 rounded-xl border border-neutral-200 bg-[#FCFBF7] p-2.5">
                       <Share2 className="h-4 w-4 shrink-0 text-[#FF2E3B]" />
                       <span className="font-medium">Social media &amp; stratégie éditoriale</span>
                     </li>
-                    <li className="flex items-center gap-2.5 rounded-xl bg-[#FCFBF7] p-2.5 border border-neutral-200">
+                    <li className="flex items-center gap-2.5 rounded-xl border border-neutral-200 bg-[#FCFBF7] p-2.5">
                       <Clapperboard className="h-4 w-4 shrink-0 text-[#1D4ED8]" />
                       <span className="font-medium">Captation, montage &amp; formats courts</span>
                     </li>
-                    <li className="flex items-center gap-2.5 rounded-xl bg-[#FCFBF7] p-2.5 border border-neutral-200">
+                    <li className="flex items-center gap-2.5 rounded-xl border border-neutral-200 bg-[#FCFBF7] p-2.5">
                       <Palette className="h-4 w-4 shrink-0 text-[#FF2E3B]" />
                       <span className="font-medium">Direction artistique &amp; graphisme</span>
                     </li>
-                    <li className="flex items-center gap-2.5 rounded-xl bg-[#FCFBF7] p-2.5 border border-neutral-200">
+                    <li className="flex items-center gap-2.5 rounded-xl border border-neutral-200 bg-[#FCFBF7] p-2.5">
                       <Layers className="h-4 w-4 shrink-0 text-[#1D4ED8]" />
                       <span className="font-medium">Scénographie, décors &amp; collectif</span>
                     </li>
@@ -139,7 +163,23 @@ export function HomePage({
         ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <section
+        ref={showcaseRef}
+        className="relative mx-auto max-w-6xl overflow-hidden px-4 py-16 sm:px-6 lg:px-8"
+      >
+        <AnimatePresence>
+          {spotlightOpen && (
+            <motion.div
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1.25, opacity: 0.45 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-10 -z-10 mx-auto h-96 w-96 rounded-full bg-[radial-gradient(circle,#FF2E3B_0%,#FFD426_55%,transparent_75%)] blur-2xl"
+            />
+          )}
+        </AnimatePresence>
+
         <RevealBlock>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -160,14 +200,14 @@ export function HomePage({
           </div>
         </RevealBlock>
 
-        <div className="mt-10 grid gap-7 md:grid-cols-2">
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
           {featuredProjects.map((project, idx) => (
-            <RevealBlock key={project.id} delay={idx * 0.08}>
-              <motion.article
-                whileHover={{ y: -5, rotate: idx % 2 === 0 ? -0.5 : 0.5 }}
-                transition={{ duration: 0.25 }}
-                className="group flex h-full flex-col justify-between rounded-3xl border-2 border-[#111111] bg-white p-6 shadow-pop transition-shadow hover:shadow-pop-red"
-              >
+            <TiltedCard
+              key={project.id}
+              restRotate={idx % 2 === 0 ? -1.5 : 1.5}
+              className="h-full"
+            >
+              <article className="group flex h-full flex-col justify-between rounded-3xl border-2 border-[#111111] bg-white p-6 shadow-pop transition-shadow hover:shadow-pop-red">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="rounded-full border border-[#111111] bg-[#FFD426]/60 px-3 py-1 font-mono-tag text-xs font-bold">
@@ -228,8 +268,8 @@ export function HomePage({
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
-              </motion.article>
-            </RevealBlock>
+              </article>
+            </TiltedCard>
           ))}
         </div>
       </section>
