@@ -50,13 +50,65 @@ export function FloatingSticker({
       className={className}
       animate={{
         y: [-amplitude, amplitude, -amplitude],
-        rotate: [-1.5, 2, -1.5],
+        rotate: [-1.8, 2.2, -1.8],
       }}
       transition={{
         duration,
         repeat: Infinity,
         ease: 'easeInOut',
       }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function SpinningBadge({
+  children,
+  className = '',
+  duration = 14,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  duration?: number;
+}) {
+  return (
+    <motion.div
+      className={className}
+      animate={{ rotate: 360 }}
+      transition={{
+        duration,
+        repeat: Infinity,
+        ease: 'linear',
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function TiltedCard({
+  children,
+  restRotate = -2,
+  className = '',
+}: {
+  children: React.ReactNode;
+  restRotate?: number;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      initial={{ rotate: restRotate, y: 12, opacity: 0 }}
+      whileInView={{ rotate: restRotate, y: 0, opacity: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      whileHover={{
+        rotate: 0,
+        y: -8,
+        scale: 1.02,
+        transition: { type: 'spring', stiffness: 280, damping: 20 },
+      }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
     >
       {children}
     </motion.div>
