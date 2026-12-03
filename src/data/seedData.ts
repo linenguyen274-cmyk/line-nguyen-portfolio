@@ -236,7 +236,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
     {
       id: 'rec-lisa',
       author: 'Lisa',
-      roleContext: 'Cheffe déco à PAMS, Aubervilliers — Évaluation de fin d’alternance',
+      roleContext: 'CEO PAMS, Aubervilliers — Évaluation de fin d’alternance',
       quote:
         'Line a su très vite trouver sa place et se rendre indispensable. Elle apprend très vite et fait preuve de beaucoup de bon sens […] Apporte beaucoup par sa bonne humeur.',
     },
