@@ -71,9 +71,9 @@ export interface SiteConfigData {
 
 export const DEFAULT_SITE_CONFIG: SiteConfigData = {
   fullName: 'Line Nguyen',
-  headline: 'Du décor de plateau aux réseaux sociaux : je donne forme aux idées qui rassemblent.',
+  headline: 'Découvrez mon portfolio !',
   subheadline:
-    'Issue des métiers du design, je développe une communication à 360° — digitale, audiovisuelle, éditoriale, graphique et événementielle.',
+    'En recherche d'alternance pour septembre 2027 - BTS Communication',
   positioning:
     'Imaginer, concevoir, produire et fédérer autour de projets créatifs à forte sensibilité visuelle et audiovisuelle.',
   aboutStory:
