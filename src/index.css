@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-atelier: #FCFBF7;
+  --ink-atelier: #111111;
+  --pop-red: #FF2E3B;
+  --pop-blue: #1D4ED8;
+  --pop-yellow: #FFD426;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-atelier);
+  color: var(--ink-atelier);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-editorial {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-tag {
+  font-family: 'Space Mono', monospace;
+}
+
+.shadow-pop {
+  box-shadow: 4px 4px 0px #111111;
+}
+
+.shadow-pop-sm {
+  box-shadow: 2px 2px 0px #111111;
+}
+
+.shadow-pop-red {
+  box-shadow: 4px 4px 0px #FF2E3B;
+}
